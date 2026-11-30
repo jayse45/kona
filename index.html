@@ -4,7 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KONASTUDIOS — Photography &amp; Film</title>
-<meta name="description" content="KonaStudios — GPA Wedding Photographer of the Year 2022. Weddings, corporate, product, portrait &amp; memorial photography.">
+<meta name="description" content="KonaStudios captures weddings, events, portraits and more in Ghana. Award-winning photography and films, thoughtfully captured and beautifully told.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KONASTUDIOS">
+<meta property="og:title" content="KONASTUDIOS — Photography &amp; Film">
+<meta property="og:description" content="KonaStudios captures weddings, events, portraits and more in Ghana. Award-winning photography and films, thoughtfully captured and beautifully told.">
+<meta property="og:image" content="./img/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bride in a red gown, photographed by KonaStudios">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KONASTUDIOS — Photography &amp; Film">
+<meta name="twitter:description" content="KonaStudios captures weddings, events, portraits and more in Ghana. Award-winning photography and films, thoughtfully captured and beautifully told.">
+<meta name="twitter:image" content="./img/social-preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -216,6 +228,10 @@
   .scroll-cue .line{width:1px;height:46px;background:var(--line-strong);position:relative;overflow:hidden;}
   .scroll-cue .line::after{content:'';position:absolute;top:0;left:0;width:100%;height:14px;background:var(--brass);animation:travel 2.4s ease-in-out infinite;}
   @keyframes travel{0%{top:-14px}100%{top:46px}}
+  @media (max-width:560px){
+    .hero-media{grid-template-columns:1fr;}
+    .hero-media img:nth-child(n+2){display:none;}
+  }
 
   /* ---------- Section shell ---------- */
   section{position:relative;padding:110px 0;}
@@ -258,7 +274,7 @@
   }
   .manifesto-meta div span{display:block;color:var(--brass);font-size:1.6rem;font-family:'Fraunces',serif;font-weight:500;margin-bottom:4px;}
   .manifesto-media{position:relative;aspect-ratio:4/5;border:1px solid var(--line-strong);}
-  .manifesto-media img{filter:grayscale(20%) contrast(1.05);}
+  .manifesto-media img{object-position:center top;filter:grayscale(20%) contrast(1.05);}
   .manifesto-media .tag{
     position:absolute;bottom:-1px;left:-1px;
     background:var(--ink);
@@ -315,21 +331,19 @@
 
   /* ---------- Gallery / contact sheet ---------- */
   .contact-sheet{
-    display:grid;
-    grid-template-columns:repeat(6,1fr);
-    grid-auto-rows:14vw;
-    gap:2px;
-    background:var(--line);
-    border:1px solid var(--line-strong);
+    columns:3;
+    column-gap:12px;
   }
   .frame{
     position:relative;
     overflow:hidden;
     background:var(--ink-2);
     cursor:pointer;
+    break-inside:avoid;
+    margin-bottom:12px;
   }
-  .frame img{transition:transform .7s cubic-bezier(.2,.8,.2,1);}
-  .frame:hover img{transform:scale(1.07);}
+  .frame img{height:auto;object-fit:contain;transition:filter .3s ease;}
+  .frame:hover img{filter:brightness(0.82);}
   .frame .frame-tag{
     position:absolute;top:8px;left:8px;
     font-family:'Space Mono',monospace;
@@ -342,17 +356,13 @@
     transition:opacity .3s ease;
   }
   .frame:hover .frame-tag{opacity:1;}
-  .frame.tall{grid-row:span 2;}
-  .frame.wide{grid-column:span 2;}
 
   @media (max-width:900px){
-    .contact-sheet{grid-template-columns:repeat(3,1fr);grid-auto-rows:26vw;}
-    .frame.wide{grid-column:span 2;}
+    .contact-sheet{columns:2;}
   }
   @media (max-width:560px){
-    .contact-sheet{grid-template-columns:repeat(2,1fr);grid-auto-rows:38vw;}
-    .frame.wide{grid-column:span 2;}
-    .frame.tall{grid-row:span 1;}
+    .contact-sheet{column-gap:8px;}
+    .frame{margin-bottom:8px;}
   }
 
   .sheet-note{
@@ -378,7 +388,6 @@
     overflow:hidden;
   }
   .reel-card video{display:block;width:100%;height:100%;object-fit:cover;background:var(--ink-2);}
-  .reel-card img{filter:grayscale(60%) brightness(0.45);}
   .reel-card .sprocket{
     position:absolute;top:0;bottom:0;width:14px;
     background-image:repeating-linear-gradient(180deg, transparent 0 10px, rgba(244,237,224,0.5) 10px 14px, transparent 14px 24px);
@@ -632,21 +641,21 @@
   <section id="work">
     <div class="wrap">
       <div class="section-head fade-up">
-        <h2>Contact<br>sheet.</h2>
-        <p>A working selection. Swap every frame below for KonaStudios' own work — see the note beneath the sheet.</p>
+        <h2>Selected<br>work.</h2>
+        <p>A selection of moments, portraits and details from behind the camera.</p>
       </div>
       <div class="contact-sheet fade-up">
-        <div class="frame tall wide"><img src="./img/img-1.jpg" alt=""><div class="frame-tag">001 · WEDDING</div></div>
+        <div class="frame"><img src="./img/img-1.jpg" alt=""><div class="frame-tag">001 · WEDDING</div></div>
         <div class="frame"><img src="./img/img-2.JPG" alt=""><div class="frame-tag">002 · PORTRAIT</div></div>
         <div class="frame"><img src="./img/img-3.jpeg" alt=""><div class="frame-tag">003 · DETAIL</div></div>
-        <div class="frame tall"><img src="./img/img-4.jpeg" alt=""><div class="frame-tag">004 · CORPORATE</div></div>
+        <div class="frame"><img src="./img/img-4.jpeg" alt=""><div class="frame-tag">004 · CORPORATE</div></div>
         <div class="frame"><img src="./img/img-5.jpeg" alt=""><div class="frame-tag">005 · PRODUCT</div></div>
-        <div class="frame wide"><img src="./img/img-6.jpeg" alt=""><div class="frame-tag">006 · RECEPTION</div></div>
+        <div class="frame"><img src="./img/img-6.jpeg" alt=""><div class="frame-tag">006 · RECEPTION</div></div>
         <div class="frame"><img src="./img/img-7.jpeg" alt=""><div class="frame-tag">007 · PORTRAIT</div></div>
-        <div class="frame tall"><img src="./img/img-8.jpeg" alt=""><div class="frame-tag">008 · WEDDING</div></div>
+        <div class="frame"><img src="./img/img-8.jpeg" alt=""><div class="frame-tag">008 · WEDDING</div></div>
         <div class="frame"><img src="./img/img-9.jpeg" alt=""><div class="frame-tag">009 · DETAIL</div></div>
         <div class="frame"><img src="./img/img-10.jpeg" alt=""><div class="frame-tag">010 · PRODUCT</div></div>
-        <div class="frame wide"><img src="./img/img-11.jpeg" alt=""><div class="frame-tag">011 · CORPORATE</div></div>
+        <div class="frame"><img src="./img/img-11.jpeg" alt=""><div class="frame-tag">011 · CORPORATE</div></div>
         <div class="frame"><img src="./img/img-12.jpeg" alt=""><div class="frame-tag">012 · PORTRAIT</div></div>
       </div>
       
@@ -663,19 +672,19 @@
       <div class="reel-grid fade-up">
         <div class="reel-card">
           <div class="sprocket left"></div><div class="sprocket right"></div>
-          <video src="./img/IMG_4430.mp4" poster="./img/img-14.jpeg" controls playsinline preload="metadata" aria-label="Wedding highlight film"></video>
+          <video src="./img/IMG_4430.mp4" poster="./img/reel-cover-01.jpg" controls playsinline preload="metadata" aria-label="Wedding highlight film"></video>
           <div class="reel-tag">REEL 01</div>
           <div class="reel-runtime">01:03</div>
         </div>
         <div class="reel-card">
           <div class="sprocket left"></div><div class="sprocket right"></div>
-          <video src="./img/IMG_4867.mp4" poster="./img/img-13.jpeg" controls playsinline preload="metadata" aria-label="Behind-the-scenes video"></video>
+          <video src="./img/IMG_4867.mp4" poster="./img/reel-cover-02.jpg" controls playsinline preload="metadata" aria-label="Behind-the-scenes video"></video>
           <div class="reel-tag">REEL 02</div>
           <div class="reel-runtime">01:44</div>
         </div>
         <div class="reel-card">
           <div class="sprocket left"></div><div class="sprocket right"></div>
-          <video src="./img/IMG_539711.mp4" poster="./img/img-12.jpeg" controls playsinline preload="metadata" aria-label="Corporate recap video"></video>
+          <video src="./img/IMG_539711.mp4" poster="./img/reel-cover-03.jpg" controls playsinline preload="metadata" aria-label="Corporate recap video"></video>
           <div class="reel-tag">REEL 03</div>
           <div class="reel-runtime">01:21</div>
         </div>
